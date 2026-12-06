@@ -1,0 +1,8 @@
+{
+  "appId": "id.tensiku.app",
+  "appName": "TensiKu",
+  "webDir": "www",
+  "plugins": {
+    "LocalNotifications": { "iconColor": "#0F5C5C" }
+  }
+}

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TensiKu">
+<meta name="theme-color" content="#0f5c5c">
+<title>TensiKu - Teman Kontrol Hipertensi</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f9f8;--card:#fff;--ink:#14302f;--mut:#5d7775;--pri:#0f5c5c;--pri2:#1b8a83;--soft:#dff3ee;--acc:#ff6b5e;--accs:#ffe9e6;--ok:#1f9d63;--warn:#e0a100;--bad:#d9342b;--line:#dbe9e6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1b1b;--card:#152828;--ink:#e6f3f1;--mut:#93b0ad;--pri:#4fc9bd;--pri2:#2fa59b;--soft:#1c3a38;--accs:#3a2321;--line:#244140}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.55}
+#app{max-width:520px;margin:0 auto;padding:18px 16px 96px}
+h1,h2,h3{margin:0;line-height:1.25}
+h1{font-size:26px;font-weight:800;letter-spacing:-.5px}
+h2{font-size:19px;font-weight:800;margin:22px 0 10px}
+h3{font-size:15px;font-weight:700}
+p{margin:0 0 8px}
+.mut{color:var(--mut);font-size:13px}
+.hero{background:linear-gradient(140deg,var(--pri),var(--pri2));color:#fff;border-radius:26px;padding:20px;position:relative;overflow:hidden}
+.hero .mut{color:#d3efeb}
+.hero svg.bg{position:absolute;right:-18px;top:-10px;opacity:.14}
+.big{font-size:46px;font-weight:800;letter-spacing:-1.5px;line-height:1.1}
+.big small{font-size:16px;font-weight:500;opacity:.85;letter-spacing:0}
+.pill{display:inline-block;padding:3px 11px;border-radius:99px;font-size:12px;font-weight:700;background:#fff;color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:15px;margin-bottom:12px}
+.row{display:flex;gap:10px;align-items:center}
+.sp{justify-content:space-between}
+.grow{flex:1}
+.btn{border:0;border-radius:14px;padding:12px 16px;font:inherit;font-weight:700;background:var(--pri);color:#fff;cursor:pointer}
+.btn.sec{background:var(--soft);color:var(--pri)}
+.btn.danger{background:var(--accs);color:var(--acc)}
+.btn.sm{padding:7px 12px;font-size:13px;border-radius:11px}
+.btn:focus-visible,input:focus-visible,.tab:focus-visible,summary:focus-visible,.chk:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:13px;padding:11px 12px}
+label{font-size:12.5px;font-weight:700;color:var(--mut);display:block;margin-bottom:4px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.chk{width:34px;height:34px;border-radius:11px;border:2px solid var(--pri2);background:transparent;color:#fff;font-size:18px;cursor:pointer;flex:none}
+.chk.on{background:var(--ok);border-color:var(--ok)}
+.done{opacity:.6;text-decoration:line-through}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav .in{display:flex;width:100%;max-width:520px}
+.tab{flex:1;border:0;background:none;color:var(--mut);font:inherit;font-size:11.5px;font-weight:700;padding:9px 2px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.tab svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tab.on{color:var(--pri)}
+.tab.on span{background:var(--soft);border-radius:99px;padding:1px 10px}
+.seg{display:flex;background:var(--soft);border-radius:14px;padding:4px;margin-bottom:12px}
+.seg button{flex:1;border:0;background:none;font:inherit;font-weight:700;padding:9px;border-radius:11px;color:var(--pri);cursor:pointer}
+.seg button.on{background:var(--card);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.food{display:flex;gap:12px;align-items:flex-start}
+.ico{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:22px;flex:none;background:var(--soft)}
+.ico.x{background:var(--accs)}
+details{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:10px;padding:0 15px}
+summary{font-weight:700;padding:14px 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:8px}
+summary::after{content:"+";color:var(--pri);font-size:20px;line-height:1}
+details[open] summary::after{content:"\2212"}
+details>div{padding-bottom:13px}
+ul{margin:4px 0 8px;padding-left:19px}
+li{margin-bottom:4px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.alert{background:var(--accs);border-radius:16px;padding:12px 14px;font-size:13.5px}
+.empty{text-align:center;padding:22px 10px;color:var(--mut)}
+#ban{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:20;display:flex;justify-content:center;padding:10px}.bn{max-width:500px;width:100%;background:var(--acc);color:#fff;border-radius:18px;padding:14px;box-shadow:0 8px 24px rgba(0,0,0,.3)}.bn .btn{background:#fff;color:var(--ink)}.bn .btn.sec{background:rgba(255,255,255,.25);color:#fff}
+.hide{display:none}
+@media (prefers-reduced-motion:no-preference){.hero .heart{animation:beat 1.6s ease-in-out infinite;transform-origin:center}}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.12)}30%{transform:scale(1)}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="ban" role="alert"></div>
+<nav><div class="in" id="nav"></div></nav>
+<script>
+var KEY="tensiku_v1",S={bp:[],meds:[],taken:{},name:""},tab="home",ftab="batasi";
+try{var r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function fmt(t){return new Date(t).toLocaleString("id-ID",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}
+function cat(s,d){
+ if(s>=180||d>=120)return{t:"Krisis hipertensi",c:"var(--bad)",a:"Segera ke IGD jika disertai nyeri dada, sesak, lemah satu sisi, atau bicara pelo. Jika tanpa gejala, ukur ulang setelah 5 menit dan hubungi dokter hari ini."};
+ if(s>=160||d>=100)return{t:"Hipertensi derajat 2",c:"var(--bad)",a:"Tekanan darah tinggi. Segera konsultasi ke dokter dan jangan menghentikan obat sendiri."};
+ if(s>=140||d>=90)return{t:"Hipertensi derajat 1",c:"var(--acc)",a:"Di atas batas normal. Jadwalkan kontrol ke dokter dan rutin catat tensi."};
+ if(s>=130||d>=85)return{t:"Normal tinggi",c:"var(--warn)",a:"Perlu waspada. Kurangi garam, aktif bergerak, dan pantau berkala."};
+ return{t:"Normal",c:"var(--ok)",a:"Bagus. Pertahankan gaya hidup sehat."}}
+var IC={home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',bp:'<path d="M3 12h4l2-6 4 12 2-6h6"/>',med:'<rect x="3" y="8" width="18" height="8" rx="4" transform="rotate(-35 12 12)"/><path d="M9 9l6 6"/>',food:'<path d="M5 3v7a3 3 0 0 0 3 3v8M8 3v7M11 3v7a3 3 0 0 1-3 3M18 21V3c-2 1-3 4-3 8h3"/>',edu:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>'};
+var TABS=[["home","Beranda"],["bp","Tensi"],["med","Obat"],["food","Makanan"],["edu","Edukasi"]];
+function nav(){document.getElementById("nav").innerHTML=TABS.map(function(t){return'<button class="tab'+(tab==t[0]?" on":"")+'" onclick="go(\''+t[0]+'\')" aria-label="'+t[1]+'"><svg viewBox="0 0 24 24">'+IC[t[0]]+'</svg><span>'+t[1]+'</span></button>'}).join("")}
+function go(t){tab=t;render();window.scrollTo(0,0)}
+function medsToday(){var tk=S.taken[today()]||{};return S.meds.slice().sort(function(a,b){return a.time<b.time?-1:1}).map(function(m){return Object.assign({done:!!tk[m.id]},m)})}
+function greet(){var h=new Date().getHours();return h<11?"Selamat pagi":h<15?"Selamat siang":h<18?"Selamat sore":"Selamat malam"}
+function home(){
+ var last=S.bp[0],c=last?cat(last.s,last.d):null,ms=medsToday(),nxt=ms.filter(function(m){return!m.done})[0];
+ var tips=["Batasi garam maksimal 1 sendok teh (5 gram) per hari, termasuk garam tersembunyi di mi instan dan kecap.","Berjalan cepat 30 menit, 5 kali seminggu, membantu menurunkan tekanan darah.","Ukur tensi di jam yang sama setiap hari, setelah duduk tenang 5 menit.","Minum obat tepat waktu walau tensi sudah normal. Jangan berhenti tanpa saran dokter.","Tidur 7 sampai 8 jam dan kelola stres dengan napas dalam atau ibadah."];
+ var tip=tips[new Date().getDate()%tips.length];
+ return'<p class="mut" style="margin:0">'+greet()+(S.name?", "+esc(S.name):"")+'</p><h1>TensiKu</h1><p class="mut" style="margin-bottom:14px">Teman harian untuk mengontrol hipertensi</p>'+
+ '<div class="hero"><svg class="bg heart" width="170" height="170" viewBox="0 0 24 24" fill="#fff"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.800-8 11-8 11z"/></svg>'+
+ (last?'<p class="mut">Tensi terakhir, '+fmt(last.t)+'</p><div class="big">'+last.s+'/'+last.d+' <small>mmHg</small></div><div style="margin:8px 0"><span class="pill" style="color:'+c.c+'">'+c.t+'</span></div><p style="font-size:13.5px;margin:0">'+c.a+'</p>':'<p class="mut">Belum ada catatan</p><div class="big" style="font-size:30px">Catat tensi pertama Anda</div><p style="margin:10px 0 12px">Pantau tren agar dokter bisa menilai pengobatan dengan tepat.</p><button class="btn sec" onclick="go(\'bp\')">Catat sekarang</button>')+'</div>'+
+ '<h2>Obat hari ini</h2>'+(ms.length?'<div class="card row"><div class="ico">💊</div><div class="grow">'+(nxt?'<h3>'+esc(nxt.name)+'</h3><p class="mut" style="margin:0">Berikutnya pukul '+nxt.time+', '+esc(nxt.dose)+'</p>':'<h3>Semua obat hari ini sudah diminum</h3><p class="mut" style="margin:0">Kerja bagus!</p>')+'</div><button class="btn sm sec" onclick="go(\'med\')">Buka</button></div>':'<div class="card row"><div class="ico">💊</div><div class="grow"><h3>Belum ada jadwal obat</h3><p class="mut" style="margin:0">Tambahkan agar tidak terlewat.</p></div><button class="btn sm" onclick="go(\'med\')">Tambah</button></div>')+
+ '<h2>Tips hari ini</h2><div class="card" style="background:var(--soft);border:0"><p style="margin:0">'+tip+'</p></div>'+
+ '<div class="g3" style="margin-top:4px"><button class="btn sec" onclick="go(\'food\')">🥗<br>Makanan</button><button class="btn sec" onclick="go(\'edu\')">📖<br>Belajar</button><button class="btn sec" onclick="go(\'bp\')">📈<br>Riwayat</button></div>'+
+ '<p class="mut" style="margin-top:18px">Aplikasi ini edukasi dan pencatatan pribadi, bukan pengganti pemeriksaan atau saran dokter.</p>'}
+function chart(){
+ var d=S.bp.slice(0,10).reverse();if(d.length<2)return"";
+ var W=340,H=130,mn=50,mx=Math.max(180,Math.max.apply(null,d.map(function(x){return x.s}))+5);
+ function y(v){return H-14-(v-mn)/(mx-mn)*(H-28)}function x(i){return 14+i*(W-28)/(d.length-1)}
+ function line(k,col){return'<polyline fill="none" stroke="'+col+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="'+d.map(function(p,i){return x(i)+","+y(p[k])}).join(" ")+'"/>'+d.map(function(p,i){return'<circle cx="'+x(i)+'" cy="'+y(p[k])+'" r="3.5" fill="'+col+'"/>'}).join("")}
+ return'<div class="card"><div class="row sp"><h3>Tren 10 catatan terakhir</h3><span class="mut"><span class="dot" style="background:var(--acc)"></span>Atas <span class="dot" style="background:var(--pri2);margin-left:6px"></span>Bawah</span></div><svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Grafik tekanan darah"><line x1="0" x2="'+W+'" y1="'+y(140)+'" y2="'+y(140)+'" stroke="var(--line)" stroke-dasharray="4 4"/><line x1="0" x2="'+W+'" y1="'+y(90)+'" y2="'+y(90)+'" stroke="var(--line)" stroke-dasharray="4 4"/>'+line("s","var(--acc)")+line("d","var(--pri2)")+'</svg><p class="mut" style="margin:0">Garis putus-putus: batas 140 dan 90 mmHg.</p></div>'}
+function bp(){
+ return'<h1>Catatan tensi</h1><p class="mut" style="margin-bottom:14px">Simpan hasil pengukuran, lihat tren dari waktu ke waktu.</p>'+
+ '<div class="card"><div class="g3"><div><label for="s">Atas (sistolik)</label><input id="s" type="number" inputmode="numeric" placeholder="120"></div><div><label for="d">Bawah (diastolik)</label><input id="d" type="number" inputmode="numeric" placeholder="80"></div><div><label for="p">Nadi</label><input id="p" type="number" inputmode="numeric" placeholder="72"></div></div><button class="btn" style="width:100%;margin-top:12px" onclick="addBP()">Simpan hasil</button><p id="bpm" class="mut" style="margin:8px 0 0"></p></div>'+
+ chart()+'<h2>Riwayat</h2>'+(S.bp.length?S.bp.map(function(b,i){var c=cat(b.s,b.d);return'<div class="card row"><div class="grow"><div style="font-size:22px;font-weight:800">'+b.s+'/'+b.d+(b.p?' <span class="mut">nadi '+b.p+'</span>':'')+'</div><span class="mut">'+fmt(b.t)+'</span></div><span class="pill" style="background:'+c.c+';color:#fff">'+c.t+'</span><button class="btn sm danger" aria-label="Hapus" onclick="delBP('+i+')">✕</button></div>'}).join(""):'<div class="empty">Belum ada catatan. Masukkan angka tensi di atas.</div>')+
+ '<div class="card"><h3>Cara mengukur yang benar</h3><ul><li>Duduk tenang 5 menit, punggung bersandar, kaki tidak menyilang.</li><li>Hindari kopi, rokok, dan olahraga 30 menit sebelumnya.</li><li>Manset sejajar jantung, lengan di atas meja.</li><li>Ukur 2 kali dengan jeda 1 menit, catat rata-ratanya.</li></ul></div>'}
+function addBP(){
+ var s=+document.getElementById("s").value,d=+document.getElementById("d").value,p=+document.getElementById("p").value,m=document.getElementById("bpm");
+ if(!(s>=60&&s<=260&&d>=30&&d<=160)||d>=s){m.textContent="Periksa angka: atas 60-260 dan bawah 30-160, bawah harus lebih kecil dari atas.";m.style.color="var(--bad)";return}
+ S.bp.unshift({s:s,d:d,p:p||0,t:Date.now()});save();render()}
+function delBP(i){if(confirm===undefined){}S.bp.splice(i,1);save();render()}
+function med(){
+ var ms=medsToday(),dn=ms.filter(function(m){return m.done}).length;
+ return'<h1>Jadwal obat</h1><p class="mut" style="margin-bottom:14px">Centang setiap kali Anda selesai minum obat.</p>'+
+ (ms.length?'<div class="hero" style="padding:16px"><div class="row sp"><div><p class="mut" style="margin:0">Hari ini</p><div class="big" style="font-size:34px">'+dn+'/'+ms.length+' <small>dosis diminum</small></div></div></div><div style="height:8px;background:rgba(255,255,255,.25);border-radius:9px;margin-top:10px"><div style="height:8px;border-radius:9px;background:#fff;width:'+Math.round(dn/ms.length*100)+'%"></div></div></div><h2>Daftar hari ini</h2>':'')+
+ ms.map(function(m){return'<div class="card row"><button class="chk'+(m.done?" on":"")+'" aria-label="Tandai diminum" onclick="tog('+m.id+')">'+(m.done?"✓":"")+'</button><div class="grow'+(m.done?" done":"")+'"><h3>'+esc(m.name)+'</h3><span class="mut">'+m.time+' · '+esc(m.dose)+(m.note?' · '+esc(m.note):'')+'</span></div><button class="btn sm danger" aria-label="Hapus obat" onclick="delMed('+m.id+')">✕</button></div>'}).join("")+
+ (ms.length?"":'<div class="empty">Belum ada jadwal. Tambahkan obat dari dokter Anda di bawah.</div>')+
+ '<h2>Tambah obat</h2><div class="card"><label for="mn">Nama obat</label><input id="mn" placeholder="mis. Amlodipine"><div class="g3" style="grid-template-columns:1fr 1fr;margin-top:10px"><div><label for="md">Dosis</label><input id="md" placeholder="5 mg, 1 tablet"></div><div><label for="mt">Jam</label><input id="mt" type="time" value="07:00"></div></div><label for="mo" style="margin-top:10px">Catatan (opsional)</label><input id="mo" placeholder="sesudah makan"><button class="btn" style="width:100%;margin-top:12px" onclick="addMed()">Simpan jadwal</button><p id="mm" class="mut" style="margin:8px 0 0"></p></div>'+
+ '<div class="card row"><div class="ico">🔔</div><div class="grow"><h3>Pengingat minum obat</h3><p class="mut" style="margin:0">Status notifikasi: '+permTxt()+'. Pengingat berbunyi dan bergetar saat aplikasi terbuka.</p></div></div><div class="row" style="margin-bottom:12px"><button class="btn grow" onclick="reqPerm()">Aktifkan notifikasi</button><button class="btn sec" onclick="ring({id:0,name:\'Tes pengingat\',dose:\'bunyi dan getar\'})">Tes</button></div>'+
+ '<div class="alert"><b>Penting:</b> ikuti dosis dari dokter. Jangan menghentikan atau mengganti obat sendiri meski tensi sudah normal. Jika lupa minum, minum segera begitu ingat, kecuali sudah dekat jadwal berikutnya. Jangan digandakan.</div>'}
+function addMed(){var n=document.getElementById("mn").value.trim(),m=document.getElementById("mm");if(!n){m.textContent="Isi nama obat terlebih dahulu.";m.style.color="var(--bad)";return}
+ S.meds.push({id:Date.now(),name:n,dose:document.getElementById("md").value.trim()||"1 dosis",time:document.getElementById("mt").value||"07:00",note:document.getElementById("mo").value.trim()});save();render()}
+function tog(id){var t=today();S.taken[t]=S.taken[t]||{};S.taken[t][id]=!S.taken[t][id];save();render()}
+function delMed(id){S.meds=S.meds.filter(function(m){return m.id!==id});save();render()}
+var BATAS=[["🧂","Garam dan natrium berlebih","Maks. 1 sdt (5 g) garam per hari. Hati-hati pada kecap, saus, terasi, penyedap, dan bumbu instan."],["🍜","Mi instan dan makanan kemasan","Sangat tinggi natrium. Termasuk sosis, nugget, kornet, dan sarden kaleng."],["🐟","Ikan asin dan makanan diawetkan","Ikan asin, telur asin, acar, dan manisan mengandung banyak garam."],["🍟","Gorengan dan lemak jenuh","Gorengan, jeroan, santan kental, kulit ayam, dan lemak daging menaikkan kolesterol."],["🍰","Gula dan minuman manis","Minuman kemasan, es teh manis, dan kue manis memicu berat badan naik."],["☕","Kafein dan alkohol","Batasi kopi maks. 2 cangkir sehari. Hindari alkohol dan rokok."]];
+var ANJUR=[["🥬","Sayur hijau","Bayam, brokoli, kangkung, dan sawi kaya kalium dan magnesium."],["🍌","Buah kaya kalium","Pisang, jeruk, pepaya, alpukat, dan melon. Pasien gagal ginjal perlu tanya dokter."],["🐟","Ikan segar","Salmon, tongkol, kembung, dan lele, dikukus atau dipanggang."],["🌾","Biji-bijian utuh","Nasi merah, oat, dan roti gandum penuh."],["🥜","Kacang dan tempe","Tempe, tahu, dan kacang tanpa garam sumber protein baik."],["🥛","Susu rendah lemak","Sumber kalsium. Pilih yang rendah lemak dan tanpa gula tambahan."],["🧄","Bumbu pengganti garam","Bawang putih, jahe, serai, jeruk nipis, dan daun salam untuk rasa."]];
+function food(){
+ var L=ftab=="batasi"?BATAS:ANJUR,x=ftab=="batasi";
+ return'<h1>Panduan makan</h1><p class="mut" style="margin-bottom:14px">Pola makan DASH terbukti membantu menurunkan tekanan darah.</p><div class="seg"><button class="'+(x?"on":"")+'" onclick="ftab=\'batasi\';render()">Batasi / hindari</button><button class="'+(!x?"on":"")+'" onclick="ftab=\'anjur\';render()">Dianjurkan</button></div>'+
+ L.map(function(f){return'<div class="card food"><div class="ico'+(x?" x":"")+'">'+f[0]+'</div><div><h3>'+f[1]+'</h3><p class="mut" style="margin:0">'+f[2]+'</p></div></div>'}).join("")+
+ '<div class="card" style="background:var(--soft);border:0"><h3>Cara praktis kurangi garam</h3><ul><li>Cicipi dulu sebelum menambah garam atau kecap.</li><li>Masak sendiri agar takaran terkontrol.</li><li>Baca label gizi, pilih natrium rendah.</li><li>Kurangi makan di luar dan sup berkuah asin.</li></ul></div>'}
+var EDU=[["Apa itu hipertensi?","<p>Hipertensi atau tekanan darah tinggi adalah kondisi saat tekanan darah menetap di <b>140/90 mmHg atau lebih</b>. Sering disebut silent killer karena kerap tanpa gejala, namun merusak jantung, otak, ginjal, dan mata secara perlahan.</p>"],
+["Klasifikasi tekanan darah","<table><tr><th>Kategori</th><th>Atas</th><th>Bawah</th></tr><tr><td><span class='dot' style='background:var(--ok)'></span>Normal</td><td>&lt;130</td><td>&lt;85</td></tr><tr><td><span class='dot' style='background:var(--warn)'></span>Normal tinggi</td><td>130-139</td><td>85-89</td></tr><tr><td><span class='dot' style='background:var(--acc)'></span>Derajat 1</td><td>140-159</td><td>90-99</td></tr><tr><td><span class='dot' style='background:var(--bad)'></span>Derajat 2</td><td>160-179</td><td>100-109</td></tr><tr><td><span class='dot' style='background:var(--bad)'></span>Krisis</td><td>&ge;180</td><td>&ge;120</td></tr></table><p class='mut' style='margin-top:8px'>Diagnosis ditegakkan dokter dari beberapa kali pengukuran.</p>"],
+["Gejala yang mungkin muncul","<ul><li>Sakit kepala, terutama belakang kepala di pagi hari</li><li>Pusing, pandangan kabur, telinga berdenging</li><li>Leher kaku, mudah lelah, jantung berdebar</li><li>Mimisan (pada tensi sangat tinggi)</li></ul><p>Banyak penderita tanpa gejala, jadi cek tensi rutin.</p>"],
+["Faktor risiko","<ul><li>Usia lanjut dan riwayat keluarga</li><li>Berat badan berlebih, kurang bergerak</li><li>Banyak garam, merokok, alkohol</li><li>Stres, kurang tidur, diabetes, kolesterol tinggi</li></ul>"],
+["Komplikasi jika tidak terkontrol","<ul><li>Stroke dan serangan jantung</li><li>Gagal jantung dan gagal ginjal</li><li>Kerusakan pembuluh darah mata</li><li>Demensia dan gangguan ingatan</li></ul>"],
+["Gaya hidup sehat (CERDIK)","<ul><li><b>C</b>ek kesehatan berkala</li><li><b>E</b>nyahkan asap rokok</li><li><b>R</b>ajin aktivitas fisik</li><li><b>D</b>iet seimbang rendah garam</li><li><b>I</b>stirahat cukup</li><li><b>K</b>elola stres</li></ul><p>Turunkan berat badan bila berlebih: tiap 1 kg dapat menurunkan sekitar 1 mmHg.</p>"],
+["Tentang obat hipertensi","<p>Golongan umum: penghambat ACE, ARB, penyekat kanal kalsium, diuretik, dan beta blocker. Obat dipilih dokter sesuai kondisi Anda.</p><ul><li>Minum rutin di jam sama</li><li>Efek samping (batuk kering, kaki bengkak, pusing) laporkan ke dokter</li><li>Bawa catatan tensi saat kontrol</li></ul>"],
+["Kapan harus ke IGD?","<div class='alert'><b>Segera ke IGD / hubungi 119</b> bila tensi sangat tinggi (180/120 atau lebih) disertai nyeri dada, sesak napas, sakit kepala hebat, lemah atau kebas satu sisi tubuh, wajah miring, bicara pelo, atau kejang.</div>"]];
+function edu(){return'<h1>Belajar hipertensi</h1><p class="mut" style="margin-bottom:14px">Informasi singkat dan mudah dipahami.</p>'+EDU.map(function(e,i){return'<details'+(i==0?" open":"")+'><summary>'+e[0]+'</summary><div>'+e[1]+'</div></details>'}).join("")+
+ '<div class="card"><label for="nm">Nama panggilan Anda</label><div class="row"><input id="nm" value="'+esc(S.name)+'" placeholder="mis. Bu Sari"><button class="btn sec" onclick="S.name=document.getElementById(\'nm\').value.trim();save();go(\'home\')">Simpan</button></div></div>'+
+ '<p class="mut">Sumber rujukan umum: pedoman hipertensi Kemenkes RI, PERHI, dan WHO. Informasi bersifat edukatif dan tidak menggantikan konsultasi dokter. Data tersimpan hanya di perangkat Anda.</p>'}
+function render(){nav();document.getElementById("app").innerHTML={home:home,bp:bp,med:med,food:food,edu:edu}[tab]()}
+var alerted={};
+function permTxt(){return window.Notification?({granted:"aktif",denied:"diblokir di pengaturan browser",default:"belum diaktifkan"})[Notification.permission]:"tidak didukung browser ini"}
+function reqPerm(){try{Notification.requestPermission().then(function(){render()})}catch(e){render()}}
+function beep(){try{var C=window.AudioContext||window.webkitAudioContext,c=new C(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.value=.15;o.start();setTimeout(function(){o.stop();c.close()},700)}catch(e){}}
+function ring(m){
+ beep();try{navigator.vibrate([300,150,300,150,300])}catch(e){}
+ try{if(window.Notification&&Notification.permission==="granted")new Notification("Waktunya minum obat",{body:m.name+", "+m.dose})}catch(e){}
+ document.getElementById("ban").innerHTML='<div class="bn"><h3>💊 Waktunya minum obat</h3><p style="margin:2px 0 10px">'+esc(m.name)+', '+esc(m.dose)+'</p><div class="row"><button class="btn sm grow" onclick="'+(m.id?'tog('+m.id+');':'')+'closeBan()">Sudah diminum</button><button class="btn sm sec grow" onclick="snooze('+m.id+')">Ingatkan 10 menit</button></div></div>'}
+function closeBan(){document.getElementById("ban").innerHTML=""}
+function snooze(id){closeBan();var k=today()+id;setTimeout(function(){delete alerted[k]},600000)}
+function check(){
+ var d=new Date(),now=d.getHours()*60+d.getMinutes();
+ medsToday().forEach(function(m){var p=m.time.split(":"),diff=now-(+p[0]*60+ +p[1]),k=today()+m.id;
+  if(!m.done&&diff>=0&&diff<=120&&!alerted[k]){alerted[k]=1;ring(m)}})}
+/* ===== Notifikasi lokal native (Capacitor) ===== */
+var NATIVE=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
+var LN=NATIVE?Capacitor.Plugins.LocalNotifications:null,nativePerm="belum diaktifkan",syncT=null;
+function nid(m){return m.id%2147483000}
+function syncNotifs(){
+ if(!NATIVE||!LN)return;clearTimeout(syncT);
+ syncT=setTimeout(async function(){
+  try{
+   var p=await LN.checkPermissions();
+   if(p.display!=="granted")p=await LN.requestPermissions();
+   nativePerm=p.display==="granted"?"aktif":"diblokir di pengaturan HP";
+   var pend=await LN.getPending();
+   if(pend.notifications.length)await LN.cancel({notifications:pend.notifications});
+   if(p.display!=="granted")return;
+   var list=S.meds.map(function(m){var t=m.time.split(":");
+    return{id:nid(m),title:"Waktunya minum obat",body:m.name+", "+m.dose+(m.note?" ("+m.note+")":""),
+     schedule:{on:{hour:+t[0],minute:+t[1]},allowWhileIdle:true}}});
+   if(list.length)await LN.schedule({notifications:list});
+  }catch(e){console.error(e)}
+ },400)}
+if(NATIVE){
+ permTxt=function(){return nativePerm};
+ reqPerm=function(){syncNotifs();setTimeout(render,1200)};
+ var _save=save;save=function(){_save();syncNotifs()};
+ syncNotifs();
+}
+
+setInterval(check,20000);check();
+render();
+</script>
+</body>
+</html>
