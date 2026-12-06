@@ -11,6 +11,9 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tensiku-app
     steps:
       - uses: actions/checkout@v4
 
@@ -48,11 +51,11 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: TensiKu-apk
-          path: TensiKu.apk
+          path: tensiku-app/TensiKu.apk
 
       - name: Buat Release agar mudah diunduh
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ github.run_number }}
           name: TensiKu v${{ github.run_number }}
-          files: TensiKu.apk
+          files: tensiku-app/TensiKu.apk
