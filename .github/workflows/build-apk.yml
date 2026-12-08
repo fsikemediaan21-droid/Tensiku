@@ -37,8 +37,7 @@ jobs:
       - name: Buat ikon aplikasi
         continue-on-error: true
         run: |
-          npx --yes @capacitor/assets generate --android --iconBackgroundColor '#0f5c5c' --iconBackgroundColorDark '#0f5c5c' --splashBackgroundColor '#0f5c5c' --splashBackgroundColorDark '#0f5c5c'
-
+          npx --yes @capacitor/assets generate --android --iconBackgroundColor '#fcfcfe' --iconBackgroundColorDark '#fcfcfe' --splashBackgroundColor '#f3fbfa' --splashBackgroundColorDark '#f3fbfa'
       - name: Tambah izin notifikasi
         run: |
           sed -i 's#</manifest>#    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>\n    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>\n</manifest>#' android/app/src/main/AndroidManifest.xml
